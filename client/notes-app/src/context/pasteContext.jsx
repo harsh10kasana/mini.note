@@ -17,7 +17,7 @@ const pasteContextProvider = (props) => {
       return;
     }
     async function fetchPastes() {
-      const res = await axios.get("http://localhost:3000/api/pastes", {
+      const res = await axios.get("https://paste-app-fullstack.onrender.com/api/pastes", {
         withCredentials: true,
       });
       setPastes(res.data.pastes);
@@ -29,7 +29,7 @@ const pasteContextProvider = (props) => {
   const deletePaste = async (id) => {
     const updatedPastes = pastes.filter((paste) => paste._id !== id);
     
-    const res = await axios.delete(`http://localhost:3000/api/pastes/${id}`, {
+    const res = await axios.delete(`https://paste-app-fullstack.onrender.com/api/pastes/${id}`, {
       withCredentials: true,
     });
 
@@ -37,19 +37,19 @@ const pasteContextProvider = (props) => {
   };
 
   const createPaste = async (paste) => {
-    await axios.post("http://localhost:3000/api/pastes", paste, {
+    await axios.post("https://paste-app-fullstack.onrender.com/api/pastes", paste, {
       withCredentials: true,
     });
-    const res = await axios.get("http://localhost:3000/api/pastes", {
+    const res = await axios.get("https://paste-app-fullstack.onrender.com/api/pastes", {
       withCredentials: true,
     });
     setPastes(res.data.pastes);
   };
   const updatePaste = async (id, paste) => {
-    await axios.patch(`http://localhost:3000/api/pastes/${id}`, paste, {
+    await axios.patch(`https://paste-app-fullstack.onrender.com/api/pastes/${id}`, paste, {
       withCredentials: true,
     });
-    const res = await axios.get("http://localhost:3000/api/pastes", {
+    const res = await axios.get("https://paste-app-fullstack.onrender.com/api/pastes", {
       withCredentials: true,
     });
     setPastes(res.data.pastes);

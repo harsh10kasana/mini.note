@@ -11,7 +11,7 @@ const authContextProvider = (props) => {
 
   async function getUser() {
     try {
-      const res = await axios.get("http://localhost:3000/api/auth/me",{withCredentials:true});
+      const res = await axios.get("https://paste-app-fullstack.onrender.com/api/auth/me",{withCredentials:true});
       setUser(res.data.user);
     } catch (error) {
       console.error("Error fetching user:", error);
@@ -26,7 +26,7 @@ const authContextProvider = (props) => {
     
   try {
     
-    const res = await axios.post("http://localhost:3000/api/auth/login", { email, password },{withCredentials:true});
+    const res = await axios.post("https://paste-app-fullstack.onrender.com/api/auth/login", { email, password },{withCredentials:true});
     setUser(res.data.user);
     
 
@@ -49,7 +49,7 @@ async function register(email, password) {
     
   try {
     
-    const res = await axios.post("http://localhost:3000/api/auth/register", { email, password },{withCredentials:true});
+    const res = await axios.post("https://paste-app-fullstack.onrender.com/api/auth/register", { email, password },{withCredentials:true});
     setUser(res.data.user);
     
 
@@ -68,7 +68,7 @@ async function register(email, password) {
 }
 async function logout(){
     try{
-        const res=await axios.get("http;//localhost:3000/api/auth/logout",{withCredentials:true});
+        const res=await axios.get("https://paste-app-fullstack.onrender.com/api/auth/logout",{withCredentials:true});
         setUser(null);
 
     }

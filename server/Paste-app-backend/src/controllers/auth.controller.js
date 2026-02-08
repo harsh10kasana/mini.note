@@ -17,7 +17,12 @@ async function registerUser(req, res) {
     const user=await userModel.create({email,password:hashedPassword});
 
     const token =jwt.sign({id:user._id},process.env.JWT_SECRET)
-    res.cookie('token',token)
+res.clearCookie("token", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none"
+});
+
     res.status(201).json({ message: "User registered successfully" ,user});
 }
 
@@ -34,18 +39,29 @@ async function loginUser(req, res) {
     }
 
     const token =jwt.sign({id:user._id},process.env.JWT_SECRET)
-    res.cookie('token',token)
+res.clearCookie("token", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none"
+});
+
     res.status(200).json({ message: "User logged in successfully" ,user});
 }
 
 async function logoutUser(req, res) {
-    res.clearCookie('token');
+    res.clearCookie("token", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none"
+});
+
     res.status(200).json({ message: "User logged out successfully" });
 }
 async function getMe(req, res) {
-    const userId = req.userId;
-    res.status(200).json({ userId });
+    const user = await userModel.findById(req.userId).select("-password");
+    res.status(200).json({ user });
 }
+
 
 module.exports={
     registerUser,

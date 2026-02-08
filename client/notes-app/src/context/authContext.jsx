@@ -26,7 +26,7 @@ const authContextProvider = (props) => {
     
   try {
     
-    const res = await axios.post("https://paste-app-fullstack.onrender.com/api/auth/login", { email, password },{withCredentials:true});
+    const res = await axios.post("http://paste-app-fullstack.onrender.com/api/auth/login", { email, password },{withCredentials:true});
     setUser(res.data.user);
     
 
